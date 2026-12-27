@@ -6,7 +6,7 @@ export default {
   },
   storage: {
     sync: {
-      get:  fn().mockResolvedValue({ logoReplacement: true, qcGroupHiding: true, noQcButton: true }),
+      get:  fn().mockImplementation(async defaults => ({ ...defaults })),
       set:  fn().mockResolvedValue(undefined),
     },
     onChanged: {

@@ -10,7 +10,7 @@
  * as a SPA — delegation needs no MutationObserver and is trivially reversible.
  */
 
-import party from 'party-js'
+import { confetti, range } from 'party-js'
 
 const AVATAR_SELECTOR = '.sg_user_thumb[entity_type="HumanUser"]'
 const CLICKS_REQUIRED = 10
@@ -26,7 +26,7 @@ function onClick(e: MouseEvent): void {
   if (clickCount < CLICKS_REQUIRED) return
 
   clickCount = 0
-  party.confetti(avatar, { count: party.variation.range(40, 60) })
+  confetti(avatar, { count: range(40, 60) })
 }
 
 export function enable(): void {

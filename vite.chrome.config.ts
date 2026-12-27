@@ -19,14 +19,15 @@ export default defineConfig({
   plugins:   [fetchVersion()],
   publicDir: false,
   build: {
+    target: ['chrome137', 'firefox109'],
     emptyOutDir: false,
-    outDir: path.resolve(__dirname, 'public'),
+    outDir: path.resolve(import.meta.dirname, 'public'),
     lib: {
       formats: ['iife'],
-      entry: path.resolve(__dirname, 'src', 'background', 'index.ts'),
+      entry: path.resolve(import.meta.dirname, 'src', 'background', 'index.ts'),
       name: 'ShotGridRodeoFx'
     },
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         entryFileNames: 'background/background.js',
         extend: true,

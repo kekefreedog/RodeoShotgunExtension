@@ -8,28 +8,48 @@ Active on `https://shotgun.rodeofx.com/*` and `https://rodeofx.shotgrid.autodesk
 
 ## Features
 
-All features are togglable live from the extension popup — no page reload needed.
+You can switch the following features on or off from the extension popup without reloading the page.
 
 | Feature | Default | Description |
 |---|---|---|
 | **Darkest Mode** | on | Deeper blacks and blue accent on top of ShotGrid's dark theme |
 | **Logo Replacement** | on | Replaces the ShotGrid logo with the Rodeo FX logo (light/dark aware) |
-| **Hide QC Groups** | on | Hides QC pipeline-step groups in the review player |
-| **No QC Versions Button** | on | Injects a button that copies a ready-to-use filter string to clipboard |
+| **Loading Progress Bar** | on | Shows loading progress at the bottom of the frame |
+| **Rounded Corners** | on | Softens the corners of controls and panels |
+| **Note Styling & Auto-Resize** | on | Styles the Notes editor and fits the text with one line to spare |
+| **Live Markdown Preview** | on | Previews Markdown while keeping every character editable, even with auto-resize off |
+| **Full-Screen Widget Refresh** | on | Adds a refresh button beside the exit icon on supported full-screen widgets |
+| **Copy Cell Button** | on | Copies the full value and moves the button outside truncated cells |
+| **Copy Field Name Button** | on | Copies a column's API field name |
+| **Dev Copy Button** | off | Copies a cell's entity as a code snippet in the selected language |
+| **Secret** | on | Click a user's avatar ten times for a surprise |
 
-CSS-only enhancements (always active): border-radius polish, nav scrollbar, z-index fixes, tab styling, form rounding.
+The Notes preview supports `*italics*` or `_italics_`, `**bold**` or `__bold__`, `***bold italics***`, `> quotes`, `# headings`, `~~strikethrough~~`, inline code and `---` dividers. Put three backticks (```` ``` ````) on separate lines around a code block. Markdown inside the block stays literal. The extension leaves the saved text untouched.
+
+In full screen, **Refresh widget** reloads project lists and grids in place. Widgets without a query reload method reopen in full screen and may reset temporary view settings.
+
+The review player also hides QC pipeline-step groups and adds a **No QC Versions** button to copy a filter string.
 
 ---
 
 ## Setup
 
+Use the Node.js version in `.nvmrc` (24.22.1). With nvm, run
+
 ```sh
-npm install
+nvm install
+npm ci
 ```
 
 ---
 
 ## Scripts
+
+### Build and test
+
+- `npm run build` type-checks the project and builds the unpacked extension in `public/`.
+- `npm test` runs the popup tests with mocked extension storage in headless Chrome and Firefox.
+- `npm run test:e2e` builds and loads the extension in both browsers against a simulated ShotGrid page. Chrome also checks live popup changes and persistence after reload.
 
 ### `npm run watch:firefox`
 Builds the extension, launches **Firefox** with the extension loaded at `rodeofx.shotgrid.autodesk.com`. Vite watches for file changes and rebuilds automatically; Firefox reloads the extension on each rebuild.
@@ -69,14 +89,17 @@ src/
     types.ts                  # FeatureSettings type, defaults, popup metadata
   content-script/
     index.tsx                 # Orchestrator — reads storage, wires features
+    widget-refresh.ts         # Standalone page script for full-screen dashboard widgets
     utils.ts                  # Shared helpers (getLogoUrl, waitForElements)
-    index.scss                # ShotGrid UI fixes (always active)
+    index.scss                # ShotGrid UI fixes and feature styles
     dark-theme.scss           # Enhanced dark theme CSS variables
     features/
       dark-theme.ts           # Darkest mode toggle
       logo.ts                 # Logo replacement toggle
       qc-groups.ts            # QC group hiding toggle
       no-qc-button.ts         # No QC Versions button toggle
+      note-editor.ts          # Notes card detection and auto-resize
+      note-markdown.ts        # Live Markdown preview
   background/
     index.ts                  # MV3 service worker
   popup/
@@ -104,8 +127,8 @@ Each feature is a self-contained module. Four steps:
 ### 1. Declare the setting — `src/shared/types.ts`
 
 ```ts
-// Add to the interface:
-export interface FeatureSettings {
+// Add to the type:
+export type FeatureSettings = {
   // ...existing...
   myFeature: boolean
 }

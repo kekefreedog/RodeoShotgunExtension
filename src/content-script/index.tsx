@@ -20,6 +20,7 @@ import * as CopyFieldName from './features/copy-field-name'
 import * as DevCopyCell from './features/dev-copy-cell'
 import * as RoundedCorners from './features/rounded-corners'
 import * as Secret     from './features/secret'
+import { noteEditor, noteMarkdown } from './features/note-editor'
 import './index.scss'
 
 // ── Feature registry ──────────────────────────────────────────────────────
@@ -31,6 +32,13 @@ const FEATURES: Record<keyof FeatureSettings, { enable(): void; disable(): void 
   noQcButton:         NoQcBtn,
   recordNameFit:      RecordNameFit,
   progressBar:        ProgressBar,
+  noteEditor,
+  noteMarkdown,
+  // The widget script runs in the page world, without extension storage.
+  widgetRefresh: {
+    enable() { document.documentElement.toggleAttribute('data-rdo-widget-refresh', true) },
+    disable() { document.documentElement.toggleAttribute('data-rdo-widget-refresh', false) },
+  },
   copyCell:           CopyCell,
   copyFieldName:      CopyFieldName,
   devCopyCell:        DevCopyCell,

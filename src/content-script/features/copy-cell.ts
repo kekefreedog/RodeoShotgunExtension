@@ -1,44 +1,58 @@
-/**
- * Copy-cell button feature.
- *
- * Adds a small copy icon (next to ShotGrid's hover edit pencil) to every
- * editable grid cell. Clicking it copies the cell's text to the clipboard.
- *
- * ShotGrid grids are virtualized — cells are created and destroyed constantly
- * as the user scrolls — so injecting an icon into every cell up front would be
- * wasteful. Instead the icon is injected lazily on `mouseover` of a cell, and
- * the copy is handled by a single delegated `click` listener. Recycled cells
- * simply re-inject on the next hover.
- *
- * All listeners use the capture phase so a click on our icon can stop
- * propagation before ShotGrid's single-click cell editor kicks in.
- */
-
 import Toastify from 'toastify-js'
 import 'toastify-js/src/toastify.css'
 
 const ICON_CLASS = 'rdo-copy-icon'
 const BODY_CLASS = 'rdo-copy-cell'
 const CELL_SELECTOR = 'td.sg_cell'
+const FLOAT_SIZE = 18
 
-let onMouseOver: ((e: Event) => void) | null = null
-let onMouseDown: ((e: Event) => void) | null = null
-let onClick:     ((e: Event) => void) | null = null
+let listeners: AbortController | null = null
 
-function injectIcon(cell: HTMLElement): void {
-  if (cell.querySelector(`.${ICON_CLASS}`)) return
-  // Checkboxes have no copyable text — sg_tip just carries "true"/"false", not real content
-  if (cell.getAttribute('data_type') === 'checkbox') return
-  // Only cells with actual text are worth a copy button (skips empty / thumbnail cells)
-  if (!cellText(cell)) return
+function isTruncated(cell: HTMLElement): boolean {
+  const content = cell.querySelector('.sg_cell_content')
+  if (!content?.textContent?.trim()) return false
 
-  const icon = document.createElement('div')
-  icon.className = ICON_CLASS
-  icon.title = 'Copy cell text'
-  // On short cells (<= 36px) ShotGrid shows its own hover icon at the
-  // bottom-right; shift our icon left so it doesn't cover it.
-  if (cell.offsetHeight <= 36) icon.classList.add(`${ICON_CLASS}--shift`)
-  cell.appendChild(icon)
+  // ShotGrid can clip the cell, its content wrapper, or a nested link.
+  const clipped = (el: Element) =>
+    (el.clientWidth > 0 && el.scrollWidth > el.clientWidth) ||
+    (el.clientHeight > 0 && el.scrollHeight > el.clientHeight)
+  if (clipped(cell) || clipped(content)) return true
+  for (const child of content.querySelectorAll('*')) {
+    if (child.textContent?.trim() && clipped(child)) return true
+  }
+  return false
+}
+
+function positionIcon(cell: HTMLElement, icon: HTMLElement): void {
+  if (!isTruncated(cell)) {
+    icon.classList.remove(`${ICON_CLASS}--outside`)
+    icon.style.left = icon.style.top = ''
+    // Leave room for ShotGrid's edit pencil on short rows.
+    icon.classList.toggle(`${ICON_CLASS}--shift`, cell.offsetHeight <= 36)
+    if (icon.parentNode !== cell) cell.append(icon)
+    return
+  }
+
+  // The grid clips its cells. Mount the button outside the grid and keep
+  // its hit area touching the source cell so the pointer can reach it.
+  const rect = cell.getBoundingClientRect()
+  const { clientWidth: width, clientHeight: height } = document.documentElement
+  let left = Math.floor(rect.right)
+  let top = Math.round(rect.top + (rect.height - FLOAT_SIZE) / 2)
+  if (left + FLOAT_SIZE > width) {
+    left = Math.ceil(rect.left) - FLOAT_SIZE
+    if (left < 0) {
+      // A full-width cell only has space above or below it.
+      left = width - FLOAT_SIZE
+      top = rect.top >= FLOAT_SIZE ? Math.ceil(rect.top) - FLOAT_SIZE : Math.floor(rect.bottom)
+    }
+  }
+  icon.classList.remove(`${ICON_CLASS}--shift`)
+  icon.classList.add(`${ICON_CLASS}--outside`)
+  icon.style.left = `${left}px`
+  icon.style.top = `${Math.max(0, Math.min(top, height - FLOAT_SIZE))}px`
+  icon.style.setProperty('--rdo-copy-size', `${FLOAT_SIZE}px`)
+  if (icon.parentNode !== document.body) document.body.append(icon)
 }
 
 function cellText(cell: HTMLElement): string {
@@ -64,47 +78,68 @@ function parseNumber(text: string): string {
 }
 
 export function enable(): void {
-  if (onClick) return // already running
+  if (listeners) return
+  listeners = new AbortController()
+  const options = { capture: true, signal: listeners.signal }
+  document.body.classList.add(BODY_CLASS)
 
-  onMouseOver = e => {
-    const cell = (e.target as HTMLElement | null)?.closest?.(CELL_SELECTOR) as HTMLElement | null
-    if (cell) injectIcon(cell)
+  // Virtualized grids recycle their cells. Only track the current hover.
+  let cell: HTMLElement | null = null
+  const icon = document.createElement('div')
+  icon.className = ICON_CLASS
+  icon.title = 'Copy cell text'
+
+  const resize = new ResizeObserver(update)
+  function hide(): void {
+    resize.disconnect()
+    cell = null
+    icon.remove()
   }
 
-  // Block ShotGrid's cell-edit trigger from firing when our icon is pressed
-  onMouseDown = e => {
-    if ((e.target as HTMLElement | null)?.closest?.(`.${ICON_CLASS}`)) {
-      e.stopPropagation()
-    }
+  function update(): void {
+    if (!cell?.isConnected || !cell.offsetWidth) return hide()
+    positionIcon(cell, icon)
   }
 
-  onClick = e => {
-    const icon = (e.target as HTMLElement | null)?.closest?.(`.${ICON_CLASS}`) as HTMLElement | null
-    if (!icon) return
+  document.addEventListener('mouseover', e => {
+    if (!(e.target instanceof Element) || e.target === icon) return
+    const next = e.target.closest<HTMLElement>(CELL_SELECTOR)
+    if (next === cell) return
+    hide()
+    if (!next || next.getAttribute('data_type') === 'checkbox' || !cellText(next)) return
+    cell = next
+    icon.classList.toggle(`${ICON_CLASS}--list`, cell.matches('[data_type="status_list"], [data_type="list"]'))
+    resize.observe(cell)
+    update()
+  }, options)
+
+  document.addEventListener('mouseout', e => {
+    if (!cell || e.relatedTarget === icon) return
+    if (e.relatedTarget instanceof Node && cell.contains(e.relatedTarget)) return
+    hide()
+  }, options)
+  document.addEventListener('scroll', hide, options)
+  window.addEventListener('resize', update, options)
+  options.signal.addEventListener('abort', hide)
+
+  // Capture before ShotGrid's cell editor can handle the press.
+  document.addEventListener('mousedown', e => {
+    if (e.target === icon) e.stopPropagation()
+  }, options)
+  document.addEventListener('click', e => {
+    if (e.target !== icon) return
     e.stopPropagation()
     e.preventDefault()
-
-    const cell = icon.closest(CELL_SELECTOR) as HTMLElement | null
-    const text = cell ? cellText(cell) : ''
-
-    navigator.clipboard.writeText(text).then(
+    if (!cell?.isConnected) return
+    navigator.clipboard.writeText(cellText(cell)).then(
       () => Toastify({ text: 'Cell copied! ✅' }).showToast(),
       () => Toastify({ text: 'Copy failed 🔴' }).showToast()
     )
-  }
-
-  document.body.classList.add(BODY_CLASS)
-  document.addEventListener('mouseover', onMouseOver, true)
-  document.addEventListener('mousedown', onMouseDown, true)
-  document.addEventListener('click',     onClick,     true)
+  }, options)
 }
 
 export function disable(): void {
   document.body.classList.remove(BODY_CLASS)
-  if (onMouseOver) document.removeEventListener('mouseover', onMouseOver, true)
-  if (onMouseDown) document.removeEventListener('mousedown', onMouseDown, true)
-  if (onClick)     document.removeEventListener('click',     onClick,     true)
-  onMouseOver = onMouseDown = onClick = null
-
-  for (const icon of document.querySelectorAll(`.${ICON_CLASS}`)) icon.remove()
+  listeners?.abort()
+  listeners = null
 }

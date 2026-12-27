@@ -13,11 +13,14 @@ export default defineConfig({
   publicDir: '../static',
   plugins: [fetchVersion()],
   build: {
+    target: ['chrome137', 'firefox109'],
     outDir:      '../public',
     emptyOutDir: false,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
-        popup: new URL('./src/popup/index.html', import.meta.url).pathname
+        popup: new URL('./src/popup/index.html', import.meta.url).pathname,
+        // Standalone page script, with no extension APIs or shared imports.
+        widgetRefresh: new URL('./src/content-script/widget-refresh.ts', import.meta.url).pathname
       },
       output: {
         entryFileNames: '[name]/[name].js'

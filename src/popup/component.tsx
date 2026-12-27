@@ -41,7 +41,7 @@ export default function Popup() {
           alt="Rodeo FX"
         />
         <div>
-          <h1 className="popup-name">ShotGrid Rodeo FX</h1>
+          <h1 className="popup-name">Shotgun Rodeo FX</h1>
           <span className="popup-sub">UI Enhancements</span>
         </div>
       </header>

@@ -18,6 +18,17 @@
       "js": [
         "./contentScript/index.js"
       ]
+    },
+    {
+      "matches": [
+        "https://shotgun.rodeofx.com/*",
+        "https://*.shotgrid.autodesk.com/*"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "js": [
+        "./widgetRefresh/widgetRefresh.js"
+      ]
     }
   ],
   "background": {

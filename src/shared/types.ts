@@ -1,11 +1,14 @@
 /** Feature on/off flags persisted in browser.storage.sync. */
-export interface FeatureSettings {
+export type FeatureSettings = {
   darkTheme:         boolean
   logoReplacement:   boolean
   qcGroupHiding:     boolean
   noQcButton:        boolean
   recordNameFit:     boolean
   progressBar:       boolean
+  noteEditor:        boolean
+  noteMarkdown:      boolean
+  widgetRefresh:     boolean
   copyCell:          boolean
   copyFieldName:     boolean
   devCopyCell:       boolean
@@ -17,7 +20,7 @@ export interface FeatureSettings {
 export type DevCopyFormat = 'python' | 'javascript' | 'json' | 'yaml' | 'php'
 
 /** Non-boolean settings that configure a feature. */
-export interface FeatureOptions {
+export type FeatureOptions = {
   devCopyFormat: DevCopyFormat
 }
 
@@ -32,6 +35,9 @@ export const DEFAULT_SETTINGS: Settings = {
   noQcButton:        true,
   recordNameFit:     true,
   progressBar:       true,
+  noteEditor:        true,
+  noteMarkdown:      true,
+  widgetRefresh:     true,
   copyCell:          true,
   copyFieldName:     true,
   devCopyCell:       false,
@@ -50,7 +56,7 @@ export const DEV_COPY_FORMATS: Array<{ value: DevCopyFormat; label: string }> = 
 ]
 
 /** Feature categories, in the order they appear in the popup. */
-export const FEATURE_CATEGORIES = ['Appearance', 'Review player', 'Grid', 'Fun'] as const
+export const FEATURE_CATEGORIES = ['Appearance', 'Review player', 'Notes', 'Dashboards', 'Grid', 'Fun'] as const
 export type FeatureCategory = typeof FEATURE_CATEGORIES[number]
 
 /** A dropdown rendered under its feature in the popup, bound to a FeatureOptions key. */
@@ -91,6 +97,24 @@ export const FEATURE_DEFS: Array<{
     label:       'Rounded Corners',
     description: 'Softens ShotGrid\'s sharp corners across cards, buttons, tabs, menus, dialogs and the toast/message box',
     category:    'Appearance',
+  },
+  {
+    key:         'noteEditor',
+    label:       'Note Styling & Auto-Resize',
+    description: 'Styles the editor and fits the note with one line to spare',
+    category:    'Notes',
+  },
+  {
+    key:         'noteMarkdown',
+    label:       'Live Markdown Preview',
+    description: 'Previews formatting as you type and keeps every character editable',
+    category:    'Notes',
+  },
+  {
+    key:         'widgetRefresh',
+    label:       'Full-Screen Widget Refresh',
+    description: 'Adds a refresh button beside the exit icon in full screen',
+    category:    'Dashboards',
   },
   {
     key:         'copyCell',
