@@ -10,7 +10,7 @@ interface Widget {
 }
 
 interface ShotGridPage {
-  SG?: { Widget?: { get_instance_by_id(id: number): Widget | undefined } }
+  SG?: { globals?: { site_urn?: string }; Widget?: { get_instance_by_id(id: number): Widget | undefined } }
   wrappedJSObject?: ShotGridPage
 }
 
@@ -18,6 +18,11 @@ interface ShotGridPage {
   const overlay = '.sgw_canvas_wrapper_fullsize'
   const closeSelector = `${overlay} > .header > .close_button`
   const page = window as ShotGridPage
+
+  document.addEventListener('rdo-view-site', () => {
+    const site = (page.SG ?? page.wrappedJSObject?.SG)?.globals?.site_urn
+    if (typeof site === 'string' && site) document.documentElement.setAttribute('data-rdo-view-site', site)
+  })
 
   function instance(element: Element | null): Widget | undefined {
     const id = element?.id.match(/^sgw_(\d+)_/)

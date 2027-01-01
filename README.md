@@ -30,6 +30,22 @@ In full screen, **Refresh widget** reloads project lists and grids in place. Wid
 
 The review player also hides QC pipeline-step groups and adds a **No QC Versions** button to copy a filter string.
 
+## Page templates
+
+At the bottom of the popup, choose one of three actions.
+
+| Action | What it does |
+| --- | --- |
+| **Copied Pages Saved** | Open the searchable library. Use **Save Current Copied Page** to archive the current native copy. Click a thumbnail to inspect a layout, its widgets, conditions and technical information. |
+| **Import Copied Page** | Choose a trusted JSON file in a separate tab. Review its layout and choose **Load for paste**, **Save to library**, or both. |
+| **Export Copied Page** | Download ShotGrid’s current **Copy View** as native JSON, ready for Toolkit or another editor. No library save is required. |
+
+The **⋮** menu offers preview, load, favorites, rename, duplicate, replace, export and delete. Rename changes the name used when exporting and pasting. Replacing a saved layout preserves an explicit rename and favorite status.
+
+To change project filters, export the JSON, open **Production → ShotGrid templates** in Rodeo Toolkit 2, review the edits and download the result. Import it from the destination ShotGrid tab. **Load for paste** stages the file in that tab and asks before replacing a different copy. Return to ShotGrid, reopen the view menu in Design Mode, choose **Paste View** and review the new tab before saving.
+
+One file holds one tab, including all its widgets. The library stays in the current browser profile and is shared by people using that profile. Export backups before removing the extension. Files can contain names, filters and site identifiers. Only import trusted JSON from the same ShotGrid site. See [storage and recovery](doc/template/shotgrid-view-copy-paste.md#add-on-design).
+
 ---
 
 ## Setup
@@ -87,6 +103,8 @@ Full production build → `releases/chrome/shotgridrodeofx-chrome-v{version}.zip
 src/
   shared/
     types.ts                  # FeatureSettings type, defaults, popup metadata
+    view-layout.ts            # Native Copy View validation
+    view-preview.ts           # Layout, fields and filter analysis
   content-script/
     index.tsx                 # Orchestrator — reads storage, wires features
     widget-refresh.ts         # Standalone page script for full-screen dashboard widgets
@@ -94,6 +112,7 @@ src/
     index.scss                # ShotGrid UI fixes and feature styles
     dark-theme.scss           # Enhanced dark theme CSS variables
     features/
+      view-slot.ts            # Guarded copy, stage and undo
       dark-theme.ts           # Darkest mode toggle
       logo.ts                 # Logo replacement toggle
       qc-groups.ts            # QC group hiding toggle
@@ -106,6 +125,11 @@ src/
     index.html                # Popup entry point
     index.tsx                 # React mount
     component.tsx             # Popup UI — feature toggle list
+    ViewLibrary.tsx           # Page actions and saved template submenu
+    ViewTransfer.tsx          # Import, replacement confirmation and feedback
+    TemplatePreview.tsx       # Thumbnails and widget details
+    view-store.ts             # Native downloads, local records and tab messages
+    view-library.scss         # Library and import styles
     Switch.tsx                # Reusable toggle switch component
     style.scss                # Popup dark UI styles
 static/

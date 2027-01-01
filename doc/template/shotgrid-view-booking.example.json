@@ -1,0 +1,1129 @@
+{
+  "layout_name": "Booking",
+  "site_urn": "urn:example:shotgrid:demo",
+  "widget_spec": {
+    "type": "SG.Widget.Canvas.Body",
+    "settings": {
+      "rows": [
+        "row_1"
+      ]
+    },
+    "children": {
+      "row_1": {
+        "type": "SG.Widget.Canvas.Row",
+        "settings": {
+          "column_widgets": [
+            [
+              "child_0"
+            ],
+            [
+              "child_1"
+            ],
+            [
+              "child_2"
+            ]
+          ],
+          "column_widths": [
+            33,
+            33,
+            34
+          ],
+          "num_columns": 3
+        },
+        "children": {
+          "child_0": {
+            "type": "SG.Widget.Canvas.Wrapper",
+            "settings": {
+              "maximizable": true,
+              "entity_type_varies": true,
+              "variation": "Grid",
+              "variation_display_name": "Grid",
+              "title": "Example Widget child_0",
+              "title_updated": true,
+              "title_key": "canvas.designer.new_widget_title",
+              "title_interpolation_key": "display_name",
+              "title_interpolation_value": "canvas.designer_tools.widget_grid",
+              "configured": true,
+              "collapsable": true,
+              "collapsed": true,
+              "show_border": true,
+              "title_text_color": "24,24,24",
+              "title_bg_color": "234,234,234",
+              "height": 929
+            },
+            "children": {
+              "child": {
+                "type": "SG.Widget.EntityQuery.EntityQueryPage",
+                "settings": {
+                  "pivot_grouping": [
+                    {
+                      "column": "entity",
+                      "method": "exact",
+                      "direction": "asc"
+                    }
+                  ],
+                  "entity_type": "Booking",
+                  "mode": "list",
+                  "filters": {
+                    "logical_operator": "and",
+                    "conditions": [
+                      {
+                        "logical_operator": "and",
+                        "conditions": [
+                          {
+                            "path": "project",
+                            "relation": "is",
+                            "values": [
+                              null
+                            ],
+                            "active": "false",
+                            "top_level_project_filter": true
+                          }
+                        ],
+                        "top_level_project_filter": true
+                      },
+                      {
+                        "logical_operator": "and",
+                        "conditions": [
+                          {
+                            "logical_operator": "or",
+                            "conditions": [
+                              {
+                                "path": "project.Project.sg_demo_managers.CustomNonProjectEntity99.sg_people",
+                                "relation": "is",
+                                "values": [
+                                  {
+                                    "type": "HumanUser",
+                                    "id": 0,
+                                    "name": "Current Person (Example User)",
+                                    "valid": "parent_entity_token"
+                                  }
+                                ],
+                                "active": "true"
+                              },
+                              {
+                                "path": "project.Project.sg_demo_coordinators.CustomNonProjectEntity99.sg_people",
+                                "relation": "is",
+                                "values": [
+                                  {
+                                    "type": "HumanUser",
+                                    "id": 0,
+                                    "name": "Current Person (Example User)",
+                                    "valid": "parent_entity_token"
+                                  }
+                                ],
+                                "active": "true"
+                              }
+                            ]
+                          },
+                          {
+                            "logical_operator": "or",
+                            "conditions": [
+                              {
+                                "path": "created_at",
+                                "relation": "greater_than",
+                                "values": [
+                                  {
+                                    "date_token": true,
+                                    "relative_day": "today",
+                                    "time": [
+                                      0,
+                                      0,
+                                      0
+                                    ],
+                                    "parser": "DateTimeParser"
+                                  }
+                                ],
+                                "active": "true"
+                              },
+                              {
+                                "path": "created_at",
+                                "relation": "in_calendar_week",
+                                "values": [
+                                  0
+                                ],
+                                "active": "true"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "filter_name": "Example Filter",
+                    "filter_id": "0",
+                    "selected": true
+                  },
+                  "embedded": true,
+                  "filter_panel_main_entity_type_settings": {
+                    "panel_filters": null,
+                    "text_filters": null,
+                    "saved_filters": null,
+                    "one_click_filters": null,
+                    "page_saved_filters": [],
+                    "filter_states": {},
+                    "fields": [],
+                    "validation_filters": null
+                  },
+                  "filter_panel_sched_mode_settings": {
+                    "panel_filters": null,
+                    "saved_filters": null,
+                    "one_click_filters": null,
+                    "page_saved_filters": []
+                  },
+                  "pivot_filters": {
+                    "logical_operator": "and",
+                    "conditions": []
+                  },
+                  "show_mode_buttons": false,
+                  "small_controls": true,
+                  "context_entity_token": ""
+                },
+                "children": {
+                  "list_content": {
+                    "type": "SG.Widget.NewGrid",
+                    "settings": {
+                      "columns": [
+                        "user.HumanUser.sg_specialty",
+                        "user",
+                        "sg_duration",
+                        "start_date",
+                        "end_date",
+                        "project",
+                        "user.HumanUser.department",
+                        "project.Project.sg_production_team",
+                        "sg_cash"
+                      ],
+                      "column_widths": {
+                        "end_date": 108,
+                        "start_date": 113,
+                        "vacation": 64,
+                        "updated_at": 115,
+                        "note": 304
+                      },
+                      "wrapped_columns": {
+                        "user": false,
+                        "end_date": false,
+                        "start_date": false,
+                        "project": false,
+                        "sg_duration": false,
+                        "sg_cash": false,
+                        "user.HumanUser.department": false,
+                        "user.HumanUser.sg_specialty": false,
+                        "project.Project.sg_production_team": false
+                      },
+                      "summaries": {
+                        "sg_cash": {
+                          "column": "sg_cash",
+                          "type": "sum",
+                          "value": null
+                        }
+                      },
+                      "wrap_column_header_text": true,
+                      "summary_state": "visible"
+                    },
+                    "children": {}
+                  },
+                  "browser_content": {
+                    "type": "SG.Widget.MasterDetail",
+                    "settings": {},
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "child_1": {
+            "type": "SG.Widget.Canvas.Wrapper",
+            "settings": {
+              "maximizable": true,
+              "entity_type_varies": true,
+              "variation": "Grid",
+              "variation_display_name": "Grid",
+              "title": "Example Widget child_1",
+              "title_updated": true,
+              "title_key": "canvas.designer.new_widget_title",
+              "title_interpolation_key": "display_name",
+              "title_interpolation_value": "canvas.designer_tools.widget_grid",
+              "configured": true,
+              "collapsable": true,
+              "collapsed": true,
+              "show_border": true,
+              "title_text_color": "24,24,24",
+              "title_bg_color": "234,234,234",
+              "height": 932
+            },
+            "children": {
+              "child": {
+                "type": "SG.Widget.EntityQuery.EntityQueryPage",
+                "settings": {
+                  "pivot_grouping": [
+                    {
+                      "column": "entity",
+                      "method": "exact",
+                      "direction": "asc"
+                    }
+                  ],
+                  "entity_type": "Task",
+                  "pivot_group_settings": {},
+                  "filter_panel_open": true,
+                  "grouping": false,
+                  "mode": "list",
+                  "filters": {
+                    "logical_operator": "and",
+                    "conditions": [
+                      {
+                        "logical_operator": "and",
+                        "conditions": [
+                          {
+                            "path": "project",
+                            "relation": "is",
+                            "values": [
+                              null
+                            ],
+                            "active": "false",
+                            "top_level_project_filter": true,
+                            "user_disabled_project_filter": true
+                          }
+                        ],
+                        "top_level_project_filter": true
+                      },
+                      {
+                        "logical_operator": "and",
+                        "conditions": [
+                          {
+                            "logical_operator": "or",
+                            "conditions": [
+                              {
+                                "path": "project.Project.sg_demo_managers.CustomNonProjectEntity99.sg_people",
+                                "relation": "is",
+                                "values": [
+                                  {
+                                    "type": "HumanUser",
+                                    "id": 0,
+                                    "name": "Current Person (Example User)",
+                                    "valid": "parent_entity_token"
+                                  }
+                                ],
+                                "active": "true"
+                              }
+                            ]
+                          },
+                          {
+                            "logical_operator": "and",
+                            "conditions": [
+                              {
+                                "path": "task_assignees",
+                                "relation": "type_is",
+                                "values": [
+                                  "HumanUser"
+                                ],
+                                "active": "true"
+                              },
+                              {
+                                "path": "task_assignees.HumanUser.sg_status_list",
+                                "relation": "is",
+                                "values": [
+                                  "avpr"
+                                ],
+                                "active": "true"
+                              },
+                              {
+                                "logical_operator": "or",
+                                "conditions": [
+                                  {
+                                    "path": "entity",
+                                    "active": "true",
+                                    "relation": "type_is",
+                                    "values": [
+                                      "Asset"
+                                    ]
+                                  },
+                                  {
+                                    "path": "entity",
+                                    "active": "true",
+                                    "relation": "type_is",
+                                    "values": [
+                                      "Shot"
+                                    ]
+                                  },
+                                  {
+                                    "path": "entity",
+                                    "active": "true",
+                                    "relation": "type_is",
+                                    "values": [
+                                      "Sequence"
+                                    ]
+                                  }
+                                ],
+                                "qb_multivalued_condition_subgroup": true,
+                                "active": "true"
+                              },
+                              {
+                                "logical_operator": "and",
+                                "conditions": [
+                                  {
+                                    "path": "project.Project.sg_status",
+                                    "active": "true",
+                                    "relation": "is_not",
+                                    "values": [
+                                      "Completed"
+                                    ]
+                                  },
+                                  {
+                                    "path": "project.Project.sg_status",
+                                    "active": "true",
+                                    "relation": "is_not",
+                                    "values": [
+                                      "Delivered"
+                                    ]
+                                  },
+                                  {
+                                    "path": "project.Project.sg_status",
+                                    "active": "true",
+                                    "relation": "is_not",
+                                    "values": [
+                                      "Lost"
+                                    ]
+                                  }
+                                ],
+                                "qb_multivalued_condition_subgroup": true,
+                                "active": "true"
+                              },
+                              {
+                                "logical_operator": "and",
+                                "conditions": [
+                                  {
+                                    "path": "sg_status_list",
+                                    "active": "true",
+                                    "relation": "is_not",
+                                    "values": [
+                                      "dis"
+                                    ]
+                                  },
+                                  {
+                                    "path": "sg_status_list",
+                                    "active": "true",
+                                    "relation": "is_not",
+                                    "values": [
+                                      "cmpt"
+                                    ]
+                                  }
+                                ],
+                                "qb_multivalued_condition_subgroup": true,
+                                "active": "true"
+                              },
+                              {
+                                "path": "milestone",
+                                "active": "true",
+                                "relation": "is",
+                                "values": [
+                                  false
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "filter_name": "Example Filter",
+                    "filter_id": "0",
+                    "selected": true
+                  },
+                  "formatting_rules": [
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 301
+                      },
+                      "row_entity_type": null,
+                      "priority": 1,
+                      "description": "[DISABLED] done",
+                      "text_color": "24,24,24",
+                      "background_color": "0,92,131",
+                      "bold": true,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 301,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "conditions": [
+                              {
+                                "values": [
+                                  "cmpt"
+                                ],
+                                "relation": "is",
+                                "path": "sg_status_list",
+                                "active": "true"
+                              },
+                              {
+                                "values": [
+                                  "fin"
+                                ],
+                                "relation": "is",
+                                "path": "sg_status_list",
+                                "active": "true"
+                              }
+                            ],
+                            "qb_multivalued_condition_subgroup": true,
+                            "logical_operator": "or",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 11,
+                      "description": "[DISABLED] 10",
+                      "text_color": null,
+                      "background_color": "50,149,253",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 10,
+                      "description": "[DISABLED] 9",
+                      "text_color": null,
+                      "background_color": "1,187,0",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 9,
+                      "description": "[DISABLED] 6",
+                      "text_color": null,
+                      "background_color": "161,236,154",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 8,
+                      "description": "[DISABLED] 8",
+                      "text_color": null,
+                      "background_color": "253,254,152",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 7,
+                      "description": "[DISABLED] 7",
+                      "text_color": null,
+                      "background_color": "253,205,68",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 5,
+                      "description": "[DISABLED] 5",
+                      "text_color": null,
+                      "background_color": "254,151,152",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 4,
+                      "description": "[DISABLED] 4",
+                      "text_color": null,
+                      "background_color": "254,191,218",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 3,
+                      "description": "[DISABLED] 3",
+                      "text_color": null,
+                      "background_color": "222,182,255",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 2,
+                      "description": "[DISABLED] 2",
+                      "text_color": null,
+                      "background_color": "129,183,255",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    },
+                    {
+                      "rule_type": "display_column",
+                      "page": {
+                        "type": "Page",
+                        "id": 101
+                      },
+                      "display_column": {
+                        "type": "DisplayColumn",
+                        "id": 302
+                      },
+                      "row_entity_type": null,
+                      "priority": 1,
+                      "description": "[DISABLED] 1",
+                      "text_color": null,
+                      "background_color": "152,242,251",
+                      "bold": null,
+                      "italic": null,
+                      "strike_through": null,
+                      "enabled": false,
+                      "page_id": 101,
+                      "display_column_id": 302,
+                      "condition": {
+                        "conditions": [
+                          {
+                            "values": [
+                              null
+                            ],
+                            "relation": "is",
+                            "path": "task_assignees",
+                            "active": "true"
+                          }
+                        ],
+                        "logical_operator": "and"
+                      }
+                    }
+                  ],
+                  "group_settings": {},
+                  "server_side_filters": null,
+                  "filter_panel_main_entity_type_settings": {
+                    "panel_filters": {
+                      "conditions": [
+                        {
+                          "conditions": [
+                            {
+                              "values": [
+                                "false"
+                              ],
+                              "relation": "is",
+                              "path": "milestone"
+                            }
+                          ],
+                          "logical_operator": "or"
+                        }
+                      ],
+                      "logical_operator": "and"
+                    },
+                    "saved_filter_index": 9,
+                    "fields": [
+                      "sg_booking",
+                      "milestone"
+                    ],
+                    "saved_filters": null,
+                    "one_click_filters": null,
+                    "filter_states": {
+                      "sg_booking": "closed",
+                      "milestone": "closed"
+                    },
+                    "text_filters": null,
+                    "page_saved_filters": [],
+                    "validation_filters": null
+                  },
+                  "embedded": true,
+                  "show_mode_buttons": false,
+                  "small_controls": true,
+                  "context_entity_token": ""
+                },
+                "children": {
+                  "list_content": {
+                    "type": "SG.Widget.NewGrid",
+                    "settings": {
+                      "columns": [
+                        "entity",
+                        "step",
+                        "content",
+                        "sg_status_list",
+                        "task_assignees",
+                        "start_date",
+                        "due_date",
+                        "duration",
+                        "est_in_mins",
+                        "time_logs_sum"
+                      ],
+                      "column_widths": {
+                        "start_date": 76,
+                        "step": 144,
+                        "sg_time_assigned_to_task": 37,
+                        "entity": 185,
+                        "sg_status_list": 56,
+                        "est_in_mins": 85,
+                        "time_logs_sum": 88,
+                        "content": 107,
+                        "due_date": 75,
+                        "image": 73,
+                        "milestone": 88,
+                        "duration": 71,
+                        "entity.Asset.sg_status_list": 60,
+                        "task_assignees": 149
+                      },
+                      "records_per_page": 25,
+                      "sorts": [
+                        {
+                          "column": "due_date",
+                          "direction": "asc"
+                        }
+                      ],
+                      "wrapped_columns": {
+                        "step": false,
+                        "sg_status_list": false,
+                        "est_in_mins": false,
+                        "time_logs_sum": false,
+                        "content": false,
+                        "duration": false,
+                        "task_assignees": true
+                      },
+                      "summary_state": "visible",
+                      "group_settings": {
+                        "": "closed",
+                        "HumanUser_60001_Example User 1": "open",
+                        "HumanUser_60002_Example User 2": "closed",
+                        "HumanUser_60003_Example User 3": "closed",
+                        "HumanUser_60004_Example User 4": "closed",
+                        "HumanUser_60005_Example User 5": "closed",
+                        "HumanUser_60006_Example User 6": "closed"
+                      },
+                      "summaries": {
+                        "time_logs_sum": {
+                          "column": "time_logs_sum",
+                          "type": "sum",
+                          "value": null
+                        }
+                      },
+                      "open_pod": "DISABLED"
+                    },
+                    "children": {}
+                  },
+                  "browser_content": {
+                    "type": "SG.Widget.MasterDetail",
+                    "settings": {},
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "child_2": {
+            "type": "SG.Widget.Canvas.Wrapper",
+            "settings": {
+              "maximizable": true,
+              "entity_type_varies": true,
+              "variation": "Grid",
+              "variation_display_name": "Grid",
+              "title": "Example Widget child_2",
+              "title_updated": true,
+              "title_key": "canvas.designer.new_widget_title",
+              "title_interpolation_key": "display_name",
+              "title_interpolation_value": "canvas.designer_tools.widget_grid",
+              "configured": true,
+              "collapsable": true,
+              "collapsed": false,
+              "show_border": true,
+              "title_text_color": "24,24,24",
+              "title_bg_color": "234,234,234",
+              "height": 929
+            },
+            "children": {
+              "child": {
+                "type": "SG.Widget.EntityQuery.EntityQueryPage",
+                "settings": {
+                  "pivot_grouping": [
+                    {
+                      "column": "entity",
+                      "method": "exact",
+                      "direction": "asc"
+                    }
+                  ],
+                  "entity_type": "Booking",
+                  "mode": "list",
+                  "filters": {
+                    "logical_operator": "and",
+                    "conditions": [
+                      {
+                        "logical_operator": "and",
+                        "conditions": [
+                          {
+                            "path": "project",
+                            "relation": "is",
+                            "values": [
+                              null
+                            ],
+                            "active": "false",
+                            "top_level_project_filter": true,
+                            "user_disabled_project_filter": true
+                          }
+                        ],
+                        "top_level_project_filter": true
+                      },
+                      {
+                        "logical_operator": "and",
+                        "conditions": [
+                          {
+                            "logical_operator": "and",
+                            "conditions": [
+                              {
+                                "path": "user",
+                                "relation": "is",
+                                "values": [
+                                  {
+                                    "type": "HumanUser",
+                                    "id": 901,
+                                    "name": "Example User",
+                                    "valid": "valid"
+                                  }
+                                ],
+                                "active": "true"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "filter_name": "Example Filter",
+                    "filter_id": "0",
+                    "selected": true
+                  },
+                  "embedded": true,
+                  "filter_panel_main_entity_type_settings": {
+                    "panel_filters": null,
+                    "text_filters": null,
+                    "saved_filters": null,
+                    "one_click_filters": null,
+                    "page_saved_filters": [],
+                    "filter_states": {},
+                    "fields": [],
+                    "validation_filters": null
+                  },
+                  "filter_panel_sched_mode_settings": {
+                    "panel_filters": null,
+                    "saved_filters": null,
+                    "one_click_filters": null,
+                    "page_saved_filters": []
+                  },
+                  "pivot_filters": {
+                    "logical_operator": "and",
+                    "conditions": []
+                  },
+                  "show_mode_buttons": false,
+                  "small_controls": true,
+                  "context_entity_token": "",
+                  "grouping": false,
+                  "group_settings": {},
+                  "sorts": [
+                    {
+                      "column": "created_at",
+                      "direction": "desc"
+                    }
+                  ]
+                },
+                "children": {
+                  "list_content": {
+                    "type": "SG.Widget.NewGrid",
+                    "settings": {
+                      "columns": [
+                        "user.HumanUser.sg_specialty",
+                        "user",
+                        "sg_duration",
+                        "start_date",
+                        "end_date",
+                        "project",
+                        "user.HumanUser.department",
+                        "sg_cash",
+                        "sg_status_list",
+                        "created_at"
+                      ],
+                      "column_widths": {
+                        "end_date": 108,
+                        "start_date": 113,
+                        "vacation": 64,
+                        "updated_at": 115,
+                        "note": 304,
+                        "sg_status_list": 44,
+                        "user": 345
+                      },
+                      "wrapped_columns": {
+                        "user": false,
+                        "end_date": false,
+                        "start_date": false,
+                        "project": false,
+                        "sg_duration": false,
+                        "sg_cash": false,
+                        "user.HumanUser.department": false,
+                        "user.HumanUser.sg_specialty": false,
+                        "project.Project.sg_production_team": false,
+                        "sg_status_list": false,
+                        "created_at": false
+                      },
+                      "summaries": {
+                        "sg_cash": {
+                          "column": "sg_cash",
+                          "type": "sum",
+                          "value": null
+                        }
+                      },
+                      "wrap_column_header_text": true,
+                      "summary_state": "visible"
+                    },
+                    "children": {}
+                  },
+                  "browser_content": {
+                    "type": "SG.Widget.MasterDetail",
+                    "settings": {},
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "date": 1700000000000
+}

@@ -1,0 +1,521 @@
+{
+  "layout_name": "Playlists",
+  "site_urn": "urn:example:shotgrid:demo",
+  "widget_spec": {
+    "type": "SG.Widget.EntityQuery.EntityQueryPage",
+    "settings": {
+      "entity_type": "Playlist",
+      "pivot_grouping": [
+        {
+          "column": "entity",
+          "method": "exact",
+          "direction": "asc"
+        }
+      ],
+      "mode": "list",
+      "filters": {
+        "logical_operator": "and",
+        "conditions": [
+          {
+            "logical_operator": "and",
+            "conditions": [
+              {
+                "path": "project",
+                "relation": "is",
+                "values": [
+                  null
+                ],
+                "active": "false",
+                "top_level_project_filter": true,
+                "user_disabled_project_filter": true
+              }
+            ],
+            "top_level_project_filter": true
+          },
+          {
+            "logical_operator": "and",
+            "conditions": [
+              {
+                "logical_operator": "or",
+                "conditions": [
+                  {
+                    "path": "project.Project.sg_studio",
+                    "relation": "is",
+                    "values": [
+                      "Example Studio"
+                    ],
+                    "active": "true"
+                  },
+                  {
+                    "path": "project.Project.sg_demo_coordinators.CustomNonProjectEntity99.sg_people",
+                    "relation": "is",
+                    "values": [
+                      {
+                        "type": "HumanUser",
+                        "id": 0,
+                        "name": "Current Person (Example User)",
+                        "valid": "parent_entity_token"
+                      }
+                    ],
+                    "active": "true"
+                  },
+                  {
+                    "path": "project.Project.sg_demo_managers.CustomNonProjectEntity99.sg_people",
+                    "relation": "is",
+                    "values": [
+                      {
+                        "type": "HumanUser",
+                        "id": 0,
+                        "name": "Current Person (Example User)",
+                        "valid": "parent_entity_token"
+                      }
+                    ],
+                    "active": "true"
+                  }
+                ]
+              },
+              {
+                "logical_operator": "and",
+                "conditions": [
+                  {
+                    "logical_operator": "and",
+                    "conditions": [
+                      {
+                        "path": "project.Project.sg_status",
+                        "active": "true",
+                        "relation": "is_not",
+                        "values": [
+                          "Completed"
+                        ]
+                      },
+                      {
+                        "path": "project.Project.sg_status",
+                        "active": "true",
+                        "relation": "is_not",
+                        "values": [
+                          "Lost"
+                        ]
+                      },
+                      {
+                        "path": "project.Project.sg_status",
+                        "active": "true",
+                        "relation": "is_not",
+                        "values": [
+                          "Delivered"
+                        ]
+                      }
+                    ],
+                    "qb_multivalued_condition_subgroup": true,
+                    "active": "true"
+                  },
+                  {
+                    "logical_operator": "or",
+                    "conditions": [
+                      {
+                        "path": "sg_status_list",
+                        "active": "true",
+                        "relation": "is",
+                        "values": [
+                          "act"
+                        ]
+                      },
+                      {
+                        "path": "sg_status_list",
+                        "active": "true",
+                        "relation": "is",
+                        "values": [
+                          "new"
+                        ]
+                      }
+                    ],
+                    "qb_multivalued_condition_subgroup": true,
+                    "active": "true"
+                  }
+                ]
+              },
+              {
+                "logical_operator": "or",
+                "conditions": [
+                  {
+                    "path": "sg_date_and_time",
+                    "relation": "in_calendar_month",
+                    "values": [
+                      0
+                    ],
+                    "active": "true"
+                  },
+                  {
+                    "path": "sg_date_and_time",
+                    "relation": "greater_than",
+                    "values": [
+                      {
+                        "date_token": true,
+                        "relative_day": "yesterday",
+                        "time": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "parser": "DateTimeParser"
+                      }
+                    ],
+                    "active": "true"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "filter_name": "Open Playlists",
+        "filter_id": 0,
+        "selected": true
+      },
+      "sorts": [
+        {
+          "column": "sg_date_and_time",
+          "direction": "desc"
+        }
+      ],
+      "filter_panel_main_entity_type_settings": {
+        "fields": [
+          "sg_status_list",
+          "tag_list",
+          "project"
+        ],
+        "panel_filters": null,
+        "text_filters": null,
+        "saved_filters": null,
+        "one_click_filters": null,
+        "page_saved_filters": [
+          {
+            "logical_operator": "and",
+            "conditions": [
+              {
+                "logical_operator": "and",
+                "conditions": [
+                  {
+                    "path": "project",
+                    "relation": "is",
+                    "values": [
+                      null
+                    ],
+                    "active": "false",
+                    "top_level_project_filter": true,
+                    "user_disabled_project_filter": true
+                  }
+                ],
+                "top_level_project_filter": true
+              },
+              {
+                "logical_operator": "and",
+                "conditions": [
+                  {
+                    "logical_operator": "or",
+                    "conditions": [
+                      {
+                        "path": "project.Project.sg_studio",
+                        "relation": "is",
+                        "values": [
+                          "Example Studio"
+                        ],
+                        "active": "true"
+                      },
+                      {
+                        "path": "project.Project.sg_demo_coordinators.CustomNonProjectEntity99.sg_people",
+                        "relation": "is",
+                        "values": [
+                          {
+                            "type": "HumanUser",
+                            "id": 0,
+                            "name": "Current Person (Example User)",
+                            "valid": "parent_entity_token",
+                            "subtype": ""
+                          }
+                        ],
+                        "active": "true"
+                      },
+                      {
+                        "path": "project.Project.sg_demo_managers.CustomNonProjectEntity99.sg_people",
+                        "relation": "is",
+                        "values": [
+                          {
+                            "type": "HumanUser",
+                            "id": 0,
+                            "name": "Current Person (Example User)",
+                            "valid": "parent_entity_token",
+                            "subtype": ""
+                          }
+                        ],
+                        "active": "true"
+                      }
+                    ]
+                  },
+                  {
+                    "logical_operator": "and",
+                    "conditions": [
+                      {
+                        "logical_operator": "and",
+                        "conditions": [
+                          {
+                            "path": "project.Project.sg_status",
+                            "active": "true",
+                            "relation": "is_not",
+                            "values": [
+                              "Completed"
+                            ]
+                          },
+                          {
+                            "path": "project.Project.sg_status",
+                            "active": "true",
+                            "relation": "is_not",
+                            "values": [
+                              "Lost"
+                            ]
+                          },
+                          {
+                            "path": "project.Project.sg_status",
+                            "active": "true",
+                            "relation": "is_not",
+                            "values": [
+                              "Delivered"
+                            ]
+                          }
+                        ],
+                        "qb_multivalued_condition_subgroup": true,
+                        "active": "true"
+                      },
+                      {
+                        "path": "code",
+                        "active": "true",
+                        "relation": "contains",
+                        "values": [
+                          "Client Submission"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "logical_operator": "or",
+                    "conditions": [
+                      {
+                        "path": "sg_date_and_time",
+                        "relation": "in_calendar_month",
+                        "values": [
+                          0
+                        ],
+                        "active": "true"
+                      },
+                      {
+                        "path": "sg_date_and_time",
+                        "relation": "greater_than",
+                        "values": [
+                          {
+                            "date_token": true,
+                            "relative_day": "yesterday",
+                            "time": [
+                              0,
+                              0,
+                              0
+                            ],
+                            "parser": "DateTimeParser"
+                          }
+                        ],
+                        "active": "true"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "filter_name": "Client Submission",
+            "filter_id": 1,
+            "selected": false
+          }
+        ],
+        "filter_states": {
+          "sg_status_list": "open",
+          "tag_list": "closed",
+          "project": "closed"
+        },
+        "validation_filters": null
+      },
+      "grouping": [
+        {
+          "column": "sg_date_and_time",
+          "direction": "desc",
+          "method": "month"
+        },
+        {
+          "column": "sg_date_and_time",
+          "direction": "desc",
+          "method": "day"
+        }
+      ],
+      "group_settings": {},
+      "embedded": false,
+      "formatting_rules": [
+        {
+          "rule_type": "display_column",
+          "page": {
+            "type": "Page",
+            "id": 101
+          },
+          "display_column": {
+            "type": "DisplayColumn",
+            "id": 202
+          },
+          "row_entity_type": null,
+          "priority": null,
+          "description": "",
+          "text_color": "255,255,255",
+          "background_color": "10,10,10",
+          "bold": true,
+          "italic": null,
+          "strike_through": null,
+          "enabled": true,
+          "page_id": 101,
+          "display_column_id": 202
+        }
+      ]
+    },
+    "children": {
+      "list_content": {
+        "type": "SG.Widget.NewGrid",
+        "settings": {
+          "column_widths": {
+            "sg_status": 56,
+            "code": 331,
+            "sg_status_list": 53,
+            "description": 352
+          },
+          "columns": [
+            "project",
+            "code",
+            "sg_status_list",
+            "sg_date_and_time",
+            "description",
+            "open_notes_count",
+            "created_by",
+            "created_at"
+          ],
+          "wrapped_columns": {
+            "sg_status_list": false,
+            "sg_date_and_time": false,
+            "description": true,
+            "sg_cinesync_session_key": false,
+            "sg_cinesync_session_url": false,
+            "created_by": false,
+            "created_at": false,
+            "open_notes_count": false,
+            "project": false
+          },
+          "sorts": [
+            {
+              "column": "sg_date_and_time",
+              "direction": "desc"
+            }
+          ],
+          "records_per_page": 50,
+          "summaries": {
+            "versions": {
+              "column": "versions",
+              "type": "none",
+              "value": null
+            }
+          }
+        },
+        "children": {}
+      },
+      "card_content": {
+        "type": "SG.Widget.EntityCardList",
+        "settings": {},
+        "children": {
+          "entity_card_notes": {
+            "type": "SG.Widget.EntityCard",
+            "settings": {
+              "column_widths": [
+                270,
+                270
+              ],
+              "enable_selection_handle": true
+            },
+            "children": {
+              "column3": {
+                "type": "SG.Widget.Notes",
+                "settings": {},
+                "children": {}
+              },
+              "title": {
+                "type": "SG.Widget.EntityCardTitle",
+                "settings": {},
+                "children": {}
+              },
+              "column1": {
+                "type": "SG.Widget.Thumbnail",
+                "settings": {},
+                "children": {}
+              },
+              "column2": {
+                "type": "SG.Widget.Fields",
+                "settings": {},
+                "children": {}
+              }
+            }
+          }
+        }
+      },
+      "calendar_content": {
+        "type": "SG.Widget.Calendar",
+        "settings": {},
+        "children": {
+          "proj_event_info": {
+            "type": "SG.Widget.Fields",
+            "settings": {},
+            "children": {}
+          },
+          "task_event_info": {
+            "type": "SG.Widget.Fields",
+            "settings": {},
+            "children": {}
+          },
+          "event_info": {
+            "type": "SG.Widget.Fields",
+            "settings": {},
+            "children": {}
+          }
+        }
+      },
+      "sched_content": {
+        "type": "SG.Widget.EntityQuery.GanttWrapper",
+        "settings": {},
+        "children": {
+          "gantt": {
+            "type": "SG.Widget.EntityQuery.NewGantt",
+            "settings": {
+              "group_bar_color": null
+            },
+            "children": {}
+          },
+          "grid": {
+            "type": "SG.Widget.NewGrid",
+            "settings": {
+              "columns": []
+            },
+            "children": {}
+          }
+        }
+      },
+      "thumb_content": {
+        "type": "SG.Widget.ThumbnailGrid",
+        "settings": {},
+        "children": {}
+      },
+      "browser_content": {
+        "type": "SG.Widget.MasterDetail",
+        "settings": {},
+        "children": {}
+      }
+    }
+  },
+  "date": 1700000000000
+}

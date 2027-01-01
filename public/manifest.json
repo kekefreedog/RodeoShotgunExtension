@@ -4,7 +4,7 @@
   "author": "kevin.zarshenas@gmail.com",
   "description": "Extension for improving Shotgun UI.",
   "homepage_url": "https://github.com/kekefreedog",
-  "version": "3.1.0",
+  "version": "3.6.0",
   "content_scripts": [
     {
       "matches": [

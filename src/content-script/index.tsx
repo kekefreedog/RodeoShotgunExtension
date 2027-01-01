@@ -21,7 +21,24 @@ import * as DevCopyCell from './features/dev-copy-cell'
 import * as RoundedCorners from './features/rounded-corners'
 import * as Secret     from './features/secret'
 import { noteEditor, noteMarkdown } from './features/note-editor'
+import { currentSite, ViewSlot } from './features/view-slot'
+import type { ViewRequest } from '../shared/view-layout'
 import './index.scss'
+
+// The popup and its import tab share one extension document. Only the optional
+// destination tab ID travels in the URL fragment.
+const slot = new ViewSlot()
+browser.runtime.onMessage.addListener((message: unknown, sender: browser.Runtime.MessageSender) => {
+  if (sender.id !== browser.runtime.id || sender.url?.split('#')[0] !== browser.runtime.getURL('popup/index.html')
+    || !message || typeof message !== 'object' || !('channel' in message) || message.channel !== 'view-library') return
+  const request = message as ViewRequest & { channel: string }
+  try {
+    const site = request.action === 'stage' || request.action === 'status' ? currentSite() : null
+    return Promise.resolve(slot.handle(request, window.localStorage, site))
+  } catch (error) {
+    return Promise.resolve({ error: error instanceof Error ? error.message : 'ShotGrid storage is unavailable.' })
+  }
+})
 
 // ── Feature registry ──────────────────────────────────────────────────────
 
